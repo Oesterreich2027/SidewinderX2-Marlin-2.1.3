@@ -1,0 +1,40 @@
+diff --git i/Marlin/src/gcode/probe/G30.cpp w/Marlin/src/gcode/probe/G30.cpp
+index 767d76a..e681c27 100644
+--- i/Marlin/src/gcode/probe/G30.cpp
++++ w/Marlin/src/gcode/probe/G30.cpp
+@@ -97,20 +97,26 @@ void GcodeSuite::G30() {
+     // Report a good probe result to the host and LCD
+     if (!isnan(measured_z)) {
+       const xy_pos_t lpos = probepos.asLogical();
+-      SString<30> msg(
+-        F("Bed X:"), p_float_t(lpos.x, 2),
+-        F(  " Y:"), p_float_t(lpos.y, 2),
+-        F(  " Z:"), p_float_t(measured_z, 3)
+-      );
+-      msg.echoln();
+-      TERN_(VERBOSE_SINGLE_PROBE, ui.set_status(msg));
++      // SWX2: Marlin 2.1.2 report format ("Bed X: 150.00 Y: 150.00 Z: -1.234").
++      // Older BTT/Artillery touchscreen firmware only recognizes it with the spaces.
++      SERIAL_ECHOLNPGM("Bed X: ", p_float_t(lpos.x, 2), " Y: ", p_float_t(lpos.y, 2), " Z: ", p_float_t(measured_z, 3));
++      #if ENABLED(VERBOSE_SINGLE_PROBE)
++        SString<30> msg(
++          F("Bed X:"), p_float_t(lpos.x, 2),
++          F(  " Y:"), p_float_t(lpos.y, 2),
++          F(  " Z:"), p_float_t(measured_z, 3)
++        );
++        ui.set_status(msg);
++      #endif
+     }
+ 
+     // Restore feedrate scaling
+     motion.restore_feedrate_and_scaling();
+ 
+-    // Move the nozzle to the position of the probe
+-    motion.blocking_move(probepos);
++    // SWX2: Don't move the nozzle to the probed point (new in 2.1.3). Like 2.1.2, leave the
++    // probe over the point: the BTT touchscreen's Probe Offset wizard then shifts the nozzle
++    // by the probe's XY offset itself, and would end up off-centre after this extra move.
++    //motion.blocking_move(probepos);
+ 
+     if (raise_after == PROBE_PT_STOW)
+       probe.move_z_after_probing();

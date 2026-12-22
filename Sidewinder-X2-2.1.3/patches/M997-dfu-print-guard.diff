@@ -1,0 +1,40 @@
+diff --git i/Marlin/src/gcode/control/M997.cpp w/Marlin/src/gcode/control/M997.cpp
+index c651961..0db0bbe 100644
+--- i/Marlin/src/gcode/control/M997.cpp
++++ w/Marlin/src/gcode/control/M997.cpp
+@@ -21,6 +21,8 @@
+  */
+ 
+ #include "../gcode.h"
++#include "../../MarlinCore.h"
++#include "../../module/temperature.h"
+ 
+ #if ENABLED(PLATFORM_M997_SUPPORT)
+ 
+@@ -33,9 +35,25 @@
+  */
+ void GcodeSuite::M997() {
+ 
++  // Never reboot into the bootloader in the middle of a print
++  if (Marlin::printJobOngoing() || Marlin::printingIsPaused()) {
++    SERIAL_ECHOLNPGM("M997 refused: stop the print first.");
++    return;
++  }
++
+   TERN_(EXTENSIBLE_UI, ExtUI::onFirmwareFlash());
+ 
+-  flashFirmware(parser.intval('S'));
++  #if MB(ARTILLERY_RUBY)
++    SERIAL_ECHOLNPGM("M997: rebooting into DFU mode. Power-cycle to cancel.");
++    thermalManager.disable_all_heaters();
++    safe_delay(200); // Let the message go out
++    // The Ruby variant's startup.S jumps to the STM32 system bootloader (USB DFU)
++    // when it finds this magic word at the end of SRAM after a reset.
++    *(volatile uint32_t *)0x2000FFF0 = 0xDEADBEEF;
++    NVIC_SystemReset();
++  #else
++    flashFirmware(parser.intval('S'));
++  #endif
+ 
+ }
+ 

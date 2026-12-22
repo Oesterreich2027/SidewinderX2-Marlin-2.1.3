@@ -78,7 +78,7 @@ All tuned on this firmware with OrcaSlicer, PLA at 210 °C.
 | Damping X / Y | **0.08** | Orca damping tower, best at 12.20 mm on both |
 | Junction deviation | **0.032** | Was 0.25 in the Orca profile and caused layer shifts |
 | Pressure advance (K) | **0.065** | Orca pressure-advance test |
-| Max accel X / Y | 2000 (3000 tested clean) | 3500 + JD 0.25 shifted layers |
+| Max accel X / Y | 2000 (3000 tested clean) |  |
 | Travel speed | 150–200 mm/s | |
 
 To store it on the printer (and after any reflash or `M502`):

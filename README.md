@@ -1,4 +1,4 @@
-# Marlin 2.1.3 for the Sidewinder X2: LA + input shaping + M600
+# Marlin 2.1.3 for the Sidewinder X2: Linear Advance + Input Shaping + M600
 
 > **⚠️ Calibrate your own printer.** The probe offset (`M851 Z-1.86`), input shaping, pressure
 > advance and flow values below were measured on one specific X2. Don't copy the Z offset: a wrong
@@ -10,6 +10,8 @@ Download: `firmware.bin` from the [latest release](https://github.com/gleparc/Si
 
 Built 2026-12-05 from the MarlinBuilds 2.1.3 Sidewinder X2 `Config.h`, PlatformIO
 `env:Artillery_Ruby`: RAM 35.1%, flash 43.8%. Files are in `Sidewinder-X2-2.1.3/`:
+
+The firmware was built with assistance from Claude Opus 5.5
 
 | File | What |
 |---|---|

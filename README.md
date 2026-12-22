@@ -55,7 +55,7 @@ pio run -e Artillery_Ruby
 
 The result is `.pio/build/Artillery_Ruby/firmware.bin`.
 
-## Flashing
+## Flashing from OctoPi linux (need dfu-util installed)
 
 1. Send `M997` (OctoPrint disconnects; `lsusb` shows `0483:df11`).
 2. `sudo dfu-util -a 0 -s 0x08000000:leave -D firmware.bin`
